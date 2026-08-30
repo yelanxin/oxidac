@@ -20,3 +20,4 @@ Runtime requirements: Linux x86_64, GTK 4.14+, libadwaita 1.5+, WebKitGTK 6.0
 
 Proprietary freeware. Binaries are free to use; the source repository is private.
 Monkey's Audio decoding © Matthew T. Ashland (see THIRD-PARTY notices in the About dialog).
+
