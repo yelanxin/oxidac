@@ -4,7 +4,6 @@ High-resolution music player for Linux, written in Rust.
 
 - **Bit-perfect playback** — direct ALSA and USB (Rawlink) output, RT-scheduled
 - **Media source plugins** — TIDAL streaming and a local music library, switchable live
-- **Zero-copy decode paths** for FLAC / APE / WAV, plus MP3 / AAC / ALAC / Vorbis / AIFF
 - **CUE sheet support** — whole-image rips split into tracks (GBK cue files welcome)
 - **Integrated DSP** — PEQ, convolution, tube/tape color, widener, limiter, resampler
 - Spectrum visualizer, LUFS/DR metering, synced lyrics, MPRIS, Last.fm/ListenBrainz
