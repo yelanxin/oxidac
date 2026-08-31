@@ -1,23 +1,61 @@
 # Oxidac
 
-High-resolution music player for Linux, written in Rust.
+High-resolution music player for Linux and macOS, written in Rust.
 
-- **Bit-perfect playback** — direct ALSA and USB (Rawlink) output, RT-scheduled
-- **Media source plugins** — TIDAL streaming and a local music library, switchable live
+- **Bit-perfect playback** — ALSA and USB (Rawlink) on Linux, CoreAudio
+  exclusive/integer mode on macOS
+- **Media source plugins** — TIDAL streaming and a local music library
 - **CUE sheet support** — whole-image rips split into tracks (GBK cue files welcome)
 - **Integrated DSP** — PEQ, convolution, tube/tape color, widener, limiter, resampler
 - Spectrum visualizer, LUFS/DR metering, synced lyrics, MPRIS, Last.fm/ListenBrainz
 
+Both platforms share one audio engine and application layer; only the user
+interface differs — GTK4/libadwaita on Linux, SwiftUI on macOS.
+
+## Platform support
+
+The macOS build is newer and still catching up. Playback quality is on par;
+the browsing surface is not yet.
+
+| | Linux | macOS |
+|---|:---:|:---:|
+| **Media sources** | | |
+| Local library (FLAC / APE / WAV / CUE …) | ✅ | ✅ |
+| TIDAL streaming | ✅ | — |
+| **Playback** | | |
+| Bit-perfect output | ✅ ALSA / USB Rawlink | ✅ CoreAudio |
+| Exclusive device access | ✅ | ✅ hog mode |
+| Integer mode (no float conversion) | ✅ | ✅ non-mixable |
+| Automatic sample-rate switching | ✅ | ✅ |
+| Hardware volume (DAC feature unit) | ✅ | ✅ |
+| Gapless | — | — |
+| **Library & browsing** | | |
+| Tracks / Albums / Artists | ✅ | ✅ |
+| Playlists, Mixes, History, Search | ✅ | — |
+| Cover art | ✅ | — |
+| **Features** | | |
+| DSP chain (PEQ, convolver, tape, tube, …) | ✅ | — |
+| Spectrum visualizer, LUFS / DR metering | ✅ | — |
+| Synced lyrics | ✅ | — |
+| MPRIS / media keys | ✅ | — |
+| Last.fm / ListenBrainz scrobbling | ✅ | — |
+| Remote control (HTTP/JSON-RPC) | ✅ | — |
+
 ## Install
 
-Grab the binary from [Releases](https://github.com/yelanxin/oxidac/releases),
-`chmod +x` and run.
+Grab the build for your platform from
+[Releases](https://github.com/yelanxin/oxidac/releases).
 
-Runtime requirements: Linux x86_64, GTK 4.14+, libadwaita 1.5+, WebKitGTK 6.0
-(for TIDAL browser login), ALSA.
+**Linux** — `chmod +x` the binary and run.
+Requires x86_64, GTK 4.14+, libadwaita 1.5+, WebKitGTK 6.0 (for TIDAL browser
+login), ALSA.
+
+**macOS** — unzip and drag `Oxidac.app` to Applications.
+Requires macOS 14+ on Apple silicon. The app is ad-hoc signed rather than
+notarised, so the first launch needs Control-click → Open, or
+`xattr -dr com.apple.quarantine /Applications/Oxidac.app`.
 
 ## License
 
 Proprietary freeware. Binaries are free to use; the source repository is private.
 Monkey's Audio decoding © Matthew T. Ashland (see THIRD-PARTY notices in the About dialog).
-
