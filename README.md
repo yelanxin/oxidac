@@ -4,7 +4,7 @@
 
 # Oxidac
 
-**High-resolution music player for Linux and macOS, written in Rust.**
+**High-resolution music player for Linux, macOS and Windows, written in Rust.**
 
 </div>
 
@@ -15,37 +15,41 @@
 - **Integrated DSP** — PEQ, convolution, tube/tape color, widener, limiter, resampler
 - Spectrum visualizer, LUFS/DR metering, synced lyrics, MPRIS, Last.fm/ListenBrainz
 
-Both platforms share one audio engine and application layer; only the user
-interface differs — GTK4/libadwaita on Linux, SwiftUI on macOS.
+Every platform shares one audio engine and application layer; only the user
+interface differs — GTK4/libadwaita on Linux, SwiftUI on macOS, WinUI on
+Windows.
 
 ## Platform support
 
-The macOS build is newer and still catching up. Playback quality is on par;
-the browsing surface is not yet.
+The macOS build is newer and still catching up: playback quality is on par,
+the browsing surface is not yet. A Windows build is in progress — WASAPI
+exclusive mode is where its bit-perfect output will come from.
 
-| | Linux | macOS |
-|---|:---:|:---:|
-| **Media sources** | | |
-| Local library (FLAC / APE / WAV / CUE …) | ✅ | ✅ |
-| TIDAL streaming | ✅ | — |
-| **Playback** | | |
-| Bit-perfect output | ✅ ALSA / USB Rawlink | ✅ CoreAudio |
-| Exclusive device access | ✅ | ✅ hog mode |
-| Integer mode (no float conversion) | ✅ | ✅ non-mixable |
-| Automatic sample-rate switching | ✅ | ✅ |
-| Hardware volume (DAC feature unit) | ✅ | ✅ |
-| Gapless | — | — |
-| **Library & browsing** | | |
-| Tracks / Albums / Artists | ✅ | ✅ |
-| Playlists, Mixes, History, Search | ✅ | — |
-| Cover art | ✅ | — |
-| **Features** | | |
-| DSP chain (PEQ, convolver, tape, tube, …) | ✅ | — |
-| Spectrum visualizer, LUFS / DR metering | ✅ | — |
-| Synced lyrics | ✅ | — |
-| MPRIS / media keys | ✅ | — |
-| Last.fm / ListenBrainz scrobbling | ✅ | — |
-| Remote control (HTTP/JSON-RPC) | ✅ | — |
+| | Linux | macOS | Windows |
+|---|:---:|:---:|:---:|
+| **Media sources** | | | |
+| Local library (FLAC / APE / WAV / CUE …) | ✅ | ✅ | 🚧 |
+| TIDAL streaming | ✅ | — | 🚧 |
+| **Playback** | | | |
+| Bit-perfect output | ✅ ALSA / USB Rawlink | ✅ CoreAudio | 🚧 WASAPI |
+| Exclusive device access | ✅ | ✅ hog mode | 🚧 |
+| Integer mode (no float conversion) | ✅ | ✅ non-mixable | 🚧 |
+| Automatic sample-rate switching | ✅ | ✅ | 🚧 |
+| Hardware volume (DAC feature unit) | ✅ | ✅ | 🚧 |
+| Gapless | — | — | — |
+| **Library & browsing** | | | |
+| Tracks / Albums / Artists | ✅ | ✅ | 🚧 |
+| Playlists, Mixes, History, Search | ✅ | — | 🚧 |
+| Cover art | ✅ | — | 🚧 |
+| **Features** | | | |
+| DSP chain (PEQ, convolver, tape, tube, …) | ✅ | — | 🚧 |
+| Spectrum visualizer, LUFS / DR metering | ✅ | — | 🚧 |
+| Synced lyrics | ✅ | — | 🚧 |
+| MPRIS / media keys | ✅ | — | 🚧 |
+| Last.fm / ListenBrainz scrobbling | ✅ | — | 🚧 |
+| Remote control (HTTP/JSON-RPC) | ✅ | — | 🚧 |
+
+✅ available &nbsp;·&nbsp; — not yet on this platform &nbsp;·&nbsp; 🚧 coming
 
 ## Install
 
@@ -55,6 +59,8 @@ Grab the build for your platform from
 **Linux** — `chmod +x` the binary and run.
 Requires x86_64, GTK 4.14+, libadwaita 1.5+, WebKitGTK 6.0 (for TIDAL browser
 login), ALSA.
+
+**Windows** — not released yet.
 
 **macOS** — unzip and drag `Oxidac.app` to Applications.
 Requires macOS 14+ on Apple silicon. The app is ad-hoc signed rather than
