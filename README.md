@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="Oxidac" width="128" height="128">
+
 # Oxidac
 
-High-resolution music player for Linux and macOS, written in Rust.
+**High-resolution music player for Linux and macOS, written in Rust.**
+
+</div>
 
 - **Bit-perfect playback** — ALSA and USB (Rawlink) on Linux, CoreAudio
   exclusive/integer mode on macOS
